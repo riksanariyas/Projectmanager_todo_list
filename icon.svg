@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+    <!-- Ambient glowing background -->
+    <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#0b0f19" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#818cf8"/>
+            <stop offset="100%" stop-color="#4f46e5"/>
+        </linearGradient>
+        <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#34d399"/>
+            <stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+    </defs>
+    
+    <!-- Base Canvas Dark Background -->
+    <rect width="512" height="512" rx="128" fill="#0b0f19" />
+    <circle cx="256" cy="256" r="256" fill="url(#glow)"/>
+    
+    <!-- Folder Icon Body -->
+    <path d="M128 144c-17.6 0-32 14.4-32 32v192c0 17.6 14.4 32 32 32h256c17.6 0 32-14.4 32-32V208c0-17.6-14.4-32-32-32H240l-32-32H128z" fill="url(#purpleGrad)"/>
+    
+    <!-- Checkmark Badge overlapping folder -->
+    <circle cx="340" cy="310" r="70" fill="#0b0f19" />
+    <circle cx="340" cy="310" r="60" fill="url(#emeraldGrad)" />
+    
+    <!-- Checkmark tick -->
+    <path d="M305 310l25 25 50-50" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

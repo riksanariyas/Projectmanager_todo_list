@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Project Manager To Do List</title>
+    
+    <!-- iOS PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ProjManager">
+    <link rel="apple-touch-icon" href="icon.svg">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Decorative background blobs -->
+    <div class="background-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">💼</span>
+                <h1>Project Manager</h1>
+            </div>
+            <button id="settings-toggle" class="icon-btn" aria-label="Settings">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="dashboard-card">
+            <div class="progress-details">
+                <h2>Today's Task Status</h2>
+                <p id="progress-text" class="progress-text">No tasks created yet.</p>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div id="storage-badge" class="storage-badge local">Local Mode</div>
+        </section>
+
+        <!-- Add Task Form -->
+        <section class="add-task-section">
+            <form id="task-form" class="task-form">
+                <div class="input-stacked-group">
+                    <input type="text" id="task-input" placeholder="What needs to be done?" required autocomplete="off">
+                    <div class="row-inputs">
+                        <input type="text" id="project-input" placeholder="Project Name (optional)" autocomplete="off">
+                        <button type="submit" class="submit-task-btn">
+                            <span>Add Task</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Main Lists View -->
+        <main class="lists-container">
+            <!-- Active To Do Tasks -->
+            <section class="list-section">
+                <div class="section-title-bar">
+                    <h3>To Do</h3>
+                    <span id="todo-count" class="badge">0</span>
+                </div>
+                <ul id="todo-list" class="task-list">
+                    <!-- Tasks inserted dynamically -->
+                </ul>
+                <div id="todo-empty" class="empty-list-placeholder">
+                    <span>🌱 All caught up! No pending tasks.</span>
+                </div>
+            </section>
+
+            <!-- Completed Tasks -->
+            <section class="list-section">
+                <div class="section-title-bar">
+                    <h3>Completed</h3>
+                    <span id="completed-count" class="badge success-badge">0</span>
+                </div>
+                <ul id="completed-list" class="task-list completed-list-group">
+                    <!-- Completed tasks inserted dynamically -->
+                </ul>
+                <div id="completed-empty" class="empty-list-placeholder">
+                    <span>No completed tasks yet today.</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Settings Modal (Firebase Configuration) -->
+        <div id="settings-modal" class="modal-overlay">
+            <div class="modal-card">
+                <header class="modal-header">
+                    <h3>Firebase Storage Settings</h3>
+                    <button id="settings-close" class="close-btn" aria-label="Close Settings">×</button>
+                </header>
+                <p class="modal-description">Connect your app to Firebase Firestore to keep your data synced across devices safely and securely.</p>
+                
+                <form id="firebase-form" class="firebase-form">
+                    <div class="toggle-container">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="fb-sync-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span>Enable Firebase Cloud Sync</span>
+                    </div>
+
+                    <div id="fb-config-fields" class="fb-config-fields disabled">
+                        <div class="form-group">
+                            <label for="fb-api-key">API Key</label>
+                            <input type="password" id="fb-api-key" placeholder="AIzaSy..." autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="fb-auth-domain">Auth Domain</label>
+                            <input type="text" id="fb-auth-domain" placeholder="project-id.firebaseapp.com" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="fb-project-id">Project ID</label>
+                            <input type="text" id="fb-project-id" placeholder="project-id" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="fb-storage-bucket">Storage Bucket</label>
+                            <input type="text" id="fb-storage-bucket" placeholder="project-id.appspot.com" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="fb-messaging-sender-id">Messaging Sender ID</label>
+                            <input type="text" id="fb-messaging-sender-id" placeholder="1234567890" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="fb-app-id">App ID</label>
+                            <input type="text" id="fb-app-id" placeholder="1:12345:web:abcdef" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div id="modal-status-msg" class="status-msg"></div>
+
+                    <div class="modal-footer">
+                        <button type="button" id="btn-cancel-settings" class="btn btn-secondary">Close</button>
+                        <button type="submit" class="btn btn-primary">Save & Connect</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>Project Manager • Secured Sandbox Mode</p>
+        </footer>
+    </div>
+
+    <!-- Firebase compatibility SDK scripts via CDN -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="app.js"></script>
+    <script>
+        // PWA Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service worker registered successfully.'))
+                    .catch(err => console.log('Service worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
